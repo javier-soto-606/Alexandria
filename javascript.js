@@ -307,11 +307,21 @@
             return s;
         }
 
-        function renderResults() {
+                function renderResults() {
             const q = queryEl.value.trim().toLowerCase();
             let list = SAMPLE_MATERIALS.slice();
 
-            // Filter by selected tags (AND semantics: item must have all selected)
+            // 1) Query filter: match if query is in the TITLE **or** in any TAG.
+            //    Empty query -> no filtering at this step.
+            if (q) {
+                list = list.filter(item => {
+                    const titleMatch = item.title.toLowerCase().includes(q);
+                    const tagMatch = item.tags.some(t => t.toLowerCase().includes(q));
+                    return titleMatch || tagMatch;
+                });
+            }
+
+            // 2) Checkbox tag filter (AND semantics, applied on top)
             if (selectedTags.size > 0) {
                 list = list.filter(item =>
                     [...selectedTags].every(t => item.tags.includes(t)));
