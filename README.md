@@ -19,7 +19,7 @@ El público principal de Alexandria estará compuesto por estudiantes de escuela
 
 El público secundario incluirá exalumnos interesados en compartir y preservar sus trabajos académicos, así como maestros y profesores que deseen contribuir con sus materiales educativos. Los antiguos estudiantes podrán aportar asignaciones, investigaciones, apuntes y proyectos que consideren útiles a quienes continúan sus estudios. Por su parte, los educadores tendrán la oportunidad de compartir recursos didácticos, actividades y materiales que complementen la enseñanza. La participación de estos colaboradores será voluntaria y deberá respetar los derechos de autor y los permisos correspondientes, con el propósito de garantizar que los recursos compartidos se utilicen de manera responsable.
 
-Repositorio de GitHub
+## Repositorio de GitHub
 
 El desarrollo de Alexandria contará con un repositorio de GitHub que servirá como espacio central para almacenar el código fuente, organizar los archivos y documentar el progreso del proyecto. Este repositorio incluirá el código de la página web, un archivo llamado "README" con información sobre el proyecto y documentación relacionada con su desarrollo. También permitirá utilizar el control de versiones para registrar modificaciones, administrar actualizaciones y mantener un historial de los cambios realizados durante el proceso de creación. Su propósito será facilitar la organización y el seguimiento del desarrollo técnico de Alexandria.
 
