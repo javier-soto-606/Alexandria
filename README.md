@@ -5,7 +5,7 @@ La idea de este proyecto surge de mi observación personal, ya que no he encontr
 
 Este proyecto también se relaciona con mis intereses académicos en el desarrollo web y en el uso de la tecnología para atender necesidades educativas. La creación de Alexandria me permitirá aplicar conocimientos de diseño y desarrollo de páginas web, organización de información y accesibilidad digital, mientras desarrollo habilidades técnicas y de resolución de problemas. Además, representa una oportunidad para demostrar cómo la tecnología puede utilizarse con fines educativos, fomentando la preservación del conocimiento y creando espacios de colaboración que complementen los métodos tradicionales de enseñanza.
 
-Propósito del proyecto
+## Propósito del proyecto
 
 El objetivo principal del proyecto es promover la preservación, accesibilidad y distribución responsable de materiales educativos mediante un archivo digital donde antiguos estudiantes, maestros, profesores y otros colaboradores puedan compartir voluntariamente sus trabajos académicos. La plataforma permitirá organizar y consultar estos recursos para que estudiantes actuales y futuros puedan utilizarlos como referencias al desarrollar sus propias asignaciones, investigaciones y proyectos. Además, el proyecto incluirá un sistema de etiquetas que permitirá filtrar y organizar los trabajos de manera más eficiente. Las etiquetas principales estarán divididas por área de estudio, como Literatura, Historia, Artes, Tecnologías, entre otras; trabajos de estudiantes; y materiales de profesores, facilitando que los usuarios encuentren recursos relacionados con sus necesidades e intereses académicos.
 
