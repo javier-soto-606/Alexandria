@@ -1,44 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-	<meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- temporary placeholder name -->
-    <title>Alexandria</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alexandria — Búsqueda</title>
     <link rel="stylesheet" href="StyleSheet.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
-	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-	<script src="js/supabase.js"></script>
-	<script src="js/auth.js"></script>
-	<script src="js/search.js"></script>
-</head>
-<body id="Search">
-    <header>
-<h1>Alexandria: Library of Knowledge</h1>
-        <ul>
-            <!-- Home page -->
-            <li><a href="Index.html">Inicio</a></li>
-            <!-- Cuál es nuestro objetivo-->
-            <li><a href="Propositó.html">Objetivo</a></li>
-            <!-- Cuál es nuestra audiencia -->
-            <li><a href="Público.html">Front page</a></li>
-            <!-- Submisión de recursos de parte del usuario-->
-            <li><a href="Submision.html">Aportar</a></li>
-            <!-- Busqueda de recursos -->
-            <li><a href="Search.html">Busqueda</a></li>
-			<!-- Pagina de login -->
-			<li>
-				<a href="Login.html">Login</a>
-			</li>
-        </ul>
-    </header>
-    <main>
-	<p id="Search-Q">
-        <input type="text" placeholder="Search..."/><button type="submit"><i class="fa fa-search"></i></button> 
-    </p>
-    </main>
-    <footer>
-        <p> Este proyecto fue diseñada con la función de proyecto final</p>
-    </footer>
-</body>
+    </head>
+<body id="page-search">
 
+    <header class="site-header">
+        <h1 class="site-title">Alexandria — Archivo Educativo</h1>
+        <nav aria-label="Navegación principal">
+            <ul class="nav-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Propositó.html">Objetivos</a></li>
+                <li><a href="Submision.html">Aportar</a></li>
+                <li><a href="search.html" aria-current="page">Búsqueda</a></li>
+                <li><a href="signup.html">Crear cuenta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-main search-main">
+        <section class="panel" aria-labelledby="search-heading">
+            <h2 id="search-heading">Buscar materiales</h2>
+            <p class="demo-badge" role="note">
+                <strong>Demo only / Solo demostración:</strong> los resultados son un conjunto
+                de ejemplo simulado en el navegador.
+            </p>
+
+            <form id="search-form" class="search-form" role="search">
+                <label for="search-query">Término de búsqueda</label>
+                <input id="search-query" name="query" type="search"
+                       placeholder="Ej.: historia, science, proyecto…" />
+
+                <!-- Filter bar: sort + vertical tag dropdown -->
+                <div class="filter-bar">
+                    <fieldset class="filter-sort">
+                        <legend>Ordenar por</legend>
+                        <label class="radio-option">
+                            <input type="radio" name="sort" value="relevant" checked /> Relevante
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="sort" value="views" /> Más vistos
+                        </label>
+                    </fieldset>
+
+                    <!-- Vertical dropdown: expandable multi-select list of tags -->
+                    <div class="tag-filter" id="tag-filter">
+                        <button type="button" id="tag-filter-toggle" class="tag-filter-toggle"
+                                aria-expanded="false" aria-controls="tag-filter-list">
+                            Etiquetas <span id="tag-filter-count" class="hint">(0 seleccionadas)</span>
+                        </button>
+                        <ul id="tag-filter-list" class="tag-filter-list" hidden>
+                            <!-- Populated by JS from a fixed list -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Buscar</button>
+                    <button type="button" id="search-reset" class="btn-secondary">Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Results: centered container -->
+        <section class="results-wrap" aria-labelledby="results-heading">
+            <h2 id="results-heading" class="visually-hidden">Resultados</h2>
+            <div id="results" class="results-list" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Alexandria — Archivo Educativo · Proyecto académico · Funciones simuladas (demo only)</p>
+    </footer>
+
+    <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+    <script src="javascript.js" defer></script>
+</body>
 </html>

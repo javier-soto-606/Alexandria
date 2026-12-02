@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alexandria — Crear cuenta</title>
+    <link rel="stylesheet" href="StyleSheet.css" />
+</head>
+<body id="page-signup">
+
+    <header class="site-header">
+        <h1 class="site-title">Alexandria — Archivo Educativo</h1>
+        <nav aria-label="Navegación principal">
+            <ul class="nav-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Propositó.html">Objetivos</a></li>
+                <li><a href="Submision.html">Aportar</a></li>
+                <li><a href="search.html">Búsqueda</a></li>
+                <li><a href="signup.html" aria-current="page">Crear cuenta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-main">
+        <section class="panel form-panel" aria-labelledby="signup-heading">
+            <h2 id="signup-heading">Crear cuenta gratuita</h2>
+            <p class="demo-badge" role="note">
+                <strong>Demo only / Solo demostración:</strong> esta cuenta es simulada;
+                no se envía ni se almacena información real.
+            </p>
+
+            <!-- novalidate: we validate in JS to show custom toast notifications -->
+            <form id="signup-form" novalidate>
+                <fieldset>
+                    <legend>Datos de la cuenta</legend>
+
+                    <label for="su-username">Nombre de usuario *</label>
+                    <input id="su-username" name="username" type="text" required
+                           autocomplete="username" minlength="3" />
+
+                    <label for="su-email">Correo electrónico *</label>
+                    <input id="su-email" name="email" type="email" required
+                           autocomplete="email" />
+
+                    <label for="su-password">Contraseña * <span class="hint">(mínimo 8 caracteres)</span></label>
+                    <input id="su-password" name="password" type="password" required
+                           autocomplete="new-password" minlength="8" />
+                </fieldset>
+
+                <fieldset>
+                    <legend>Identificación de género *</legend>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="male" required /> Masculino
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="female" /> Femenino
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="other" id="gender-other-radio" /> Otro
+                        </label>
+                    </div>
+
+                    <!-- Revealed only when "Otro" is selected; required in that case -->
+                    <div id="gender-other-wrap" class="hidden" aria-hidden="true">
+                        <label for="su-gender-other">Especifique *</label>
+                        <input id="su-gender-other" name="genderOther" type="text" />
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Términos*</legend>
+                    <label class="checkbox-option">
+                        <input id="su-tos" name="tos" type="checkbox" />
+                        Acepto los Términos de Servicio
+                        <em>(demonstration purposes only / not functional)</em> *
+                    </label>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Crear cuenta</button>
+                </div>
+            </form>
+            <!-- Existing-account path (demo only, not functional) -->
+            <section class="login-cta" aria-labelledby="login-cta-heading">
+                <h3 id="login-cta-heading">¿Ya tienes una cuenta?</h3>
+                <p class="demo-badge" role="note">
+                    <strong>Demo only / Solo demostración:</strong> el inicio de sesión es simulado.
+                </p>
+                <button type="button" id="login-cta-btn" class="btn-secondary">
+                    Iniciar sesión (demo)
+                </button>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Alexandria — Archivo Educativo · Proyecto académico · Funciones simuladas (demo only)</p>
+    </footer>
+
+    <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+    <script src="javascript.js" defer></script>
+</body>
+</html>

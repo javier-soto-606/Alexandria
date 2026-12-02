@@ -1,71 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-	<meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- temporary placeholder name -->
-    <title>Alexandria</title>
-    <link rel="stylesheet" href="StyleSheet.css" />
-	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-	<script src="js/supabase.js"></script>
-	<script src="js/auth.js"></script>
-	<script src="js/upload.js"></script>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Alexandria — Aportar material</title>
+	<link rel="stylesheet" href="StyleSheet.css" />
 </head>
-<body id="submision">
-    <header>
-<h1>Alexandria: Library of Knowledge</h1>
-        <ul>
-            <!-- Home page -->
-            <li><a href="Index.html">Inicio</a></li>
-            <!-- Cuál es nuestro objetivo-->
-            <li><a href="Propositó.html">Objetivo</a></li>
-            <!-- Cuál es nuestra audiencia -->
-            <li><a href="Público.html">Front page</a></li>
-            <!-- Submisión de recursos de parte del usuario-->
-            <li><a href="Submision.html">Aportar</a></li>
-            <!-- Busqueda de recursos -->
-            <li><a href="Search.html">Busqueda</a></li>
-			<!-- Pagina de login -->
-			<li>
-				<a href="Login.html">Login</a>
-			</li>
-        </ul>
-    </header>
-    <main>
-		<section class="library-panel">
-			<div class="library-heading-row">
-				<h2>Contribute a resource</h2>
-			</div>
-			<p>Submit educational material in PDF or ZIP format. Review the information before confirming.</p>
-			<form id="upload-form">
-				<label>
-					File (PDF or ZIP)<input id="file" type="file" accept=".pdf,.zip,application/pdf,application/zip,application/x-zip-compressed" required="" />
-				</label>
-				<label>
-					Resource name<input id="name" type="text" maxlength="180" required="" />
-				</label>
-				<label>
-					Description (max 9000 characters)<textarea id="description" rows="4" maxlength="9000"></textarea>
-				</label>
-				<label>
-					Author name<input id="author" type="text" maxlength="180" required="" />
-				</label>
-				<label>
-					Tags <span class="library-hint">(comma-separated; e.g. History, Literature, Research)</span><input id="tags" type="text"/>
-				</label>
-				<button id="review-button" type="button">Review submission</button>
-				<section id="review" class="library-review" hidden="">
-					<h3>Confirm resource details</h3>
-					<pre id="review-details"></pre>
-					<button type="submit">Confirm and upload</button>
-					<button id="edit-button" class="library-secondary" type="button">Edit details</button>
-				</section>
-			</form>
-			<p id="message" class="library-message" role="status"></p>
-		</section>
-    </main>
-    <footer>
-        <p> Este proyecto fue diseñada con la función de proyecto final</p>
-    </footer>
-</body>
+<body id="page-Submision">
 
+	<header class="site-header">
+		<h1 class="site-title">Alexandria — Archivo Educativo</h1>
+		<nav aria-label="Navegación principal">
+			<ul class="nav-list">
+				<li><a href="index.html">Inicio</a></li>
+				<li><a href="Propositó.html">Objetivos</a></li>
+				<li><a href="Submision.html" aria-current="page">Aportar</a></li>
+				<li><a href="search.html">Búsqueda</a></li>
+				<li><a href="signup.html">Crear cuenta</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main class="page-main">
+		<section class="panel form-panel" aria-labelledby="Submision-heading">
+			<h2 id="Submision-heading">Aportar material educativo</h2>
+			<p class="demo-badge" role="note">
+				<strong>Demo only / Solo demostración:</strong> el archivo se valida en el navegador
+				pero no se sube a ningún servidor.
+			</p>
+
+			<form id="Submision-form" novalidate>
+				<fieldset>
+					<legend>Archivo</legend>
+					<label for="up-file">Archivo * <span class="hint">(PDF, PPT/PPTX o video MP4/MOV/AVI)</span></label>
+					<input id="up-file" name="file" type="file"
+						   accept=".pdf,.ppt,.pptx,.mp4,.mov,.avi,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,video/mp4,video/quicktime,video/x-msvideo"
+						   required />
+				</fieldset>
+
+				<fieldset>
+					<legend>Información del material</legend>
+
+					<label for="up-publisher">Nombre del publicador *</label>
+					<input id="up-publisher" name="publisher" type="text" required maxlength="120" />
+
+					<label for="up-author">Nombre del autor <span class="hint">(si aplica)</span></label>
+					<input id="up-author" name="author" type="text" maxlength="120" />
+
+					<label for="up-date">Fecha de publicación *</label>
+					<input id="up-date" name="date" type="date" required />
+
+					<label for="up-title">Título del archivo *</label>
+					<input id="up-title" name="title" type="text" required maxlength="180" />
+				</fieldset>
+
+				<fieldset>
+					<legend>Etiquetas * (máximo 5)</legend>
+					<label for="up-tag-input">Escribe una etiqueta y presiona Enter</label>
+					<div class="tag-input-row">
+						<input id="up-tag-input" name="tagInput" type="text"
+							   placeholder="Ej.: History" autocomplete="off" />
+						<span id="tag-counter" class="tag-counter" aria-live="polite">0/5</span>
+					</div>
+					<ul id="tag-list" class="tag-list" aria-label="Etiquetas añadidas"></ul>
+					<p class="hint">Sugerencias: English, Spanish, Science, Math, History, Art, Technology, Other.</p>
+				</fieldset>
+
+				<div class="form-actions">
+					<button type="submit" class="btn-primary">Enviar material (demo)</button>
+				</div>
+			</form>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>Alexandria — Archivo Educativo · Proyecto académico · Funciones simuladas (demo only)</p>
+	</footer>
+
+	<div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+	<script src="script.js" defer></script>
+</body>
 </html>

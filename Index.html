@@ -1,44 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-	<meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- temporary placeholder name -->
-    <title>Alexandria</title>
-    <link rel="stylesheet" href="StyleSheet.css"></link>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alexandria — Archivo Educativo</title>
+    <link rel="stylesheet" href="StyleSheet.css" />
 </head>
-<body id="Index">
-    <header>
-<h1>Alexandria: Library of Knowledge</h1>
-        <ul>
-            <!-- Home page -->
-			<li><a href="Index.html">Inicio</a></li>
-            <!-- Cuál es nuestro objetivo-->
-            <li><a href="Propositó.html">Objetivo</a></li>
-            <!-- Cuál es nuestra audiencia -->
-            <li><a href="Público.html">Front page</a></li>
-            <!-- Submisión de recursos de parte del usuario-->
-            <li><a href="Submisi0n.html">Aportar</a></li>
-            <!-- Busqueda de recursos -->
-            <li><a href="Search.html">Busqueda</a></li>
-			<!-- Pagina de login -->
-			<li>
-				<a href="Login.html">Login</a>
-			</li>
-        </ul>
-    </header>
-    <main>
-<!-- la pagina basado en la imagen background es 1905x2845-->
-        <h1> This is a test</h1>
-        <p>
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-            Duis aute irure dolor in reprehenderit in volatile velit esse cillum dolore eu fugiat nulla pariatur.
-            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-        </p>
-    </main>
-    <footer>
-        <p> Este proyecto fue diseñada con la función de proyecto final</p>
-    </footer>
-</body>
+<body id="page-index">
 
+    <!-- ============ SHARED HEADER (repeated per page, no framework) ============ -->
+    <header class="site-header">
+        <h1 class="site-title">Alexandria — Archivo Educativo</h1>
+        <nav aria-label="Navegación principal">
+            <ul class="nav-list">
+                <li><a href="index.html" aria-current="page">Inicio</a></li>
+                <li><a href="Propositó.html">Objetivos</a></li>
+                <li><a href="Submision.html">Aportar</a></li>
+                <li><a href="search.html">Búsqueda</a></li>
+                <li><a href="signup.html">Crear cuenta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============ MAIN ============ -->
+    <main class="page-main">
+        <section class="hero-panel" aria-labelledby="hero-heading">
+            <h2 id="hero-heading">Bienvenido a Alexandria</h2>
+            <p class="hero-lead">
+                Un archivo educativo para preservar, compartir y facilitar el acceso al
+                conocimiento académico. Estudiantes, exalumnos y docentes pueden aportar
+                materiales (PDF, PowerPoint o video) y consultar los recursos disponibles.
+            </p>
+            <p class="demo-badge" role="note">
+                <strong>Demo only / Solo demostración:</strong> las cargas y cuentas son
+                simuladas en el navegador; no se almacenan archivos reales ni datos personales.
+            </p>
+            <div class="hero-actions">
+                <a class="btn-primary" href="Submision.html">Aportar material</a>
+                <a class="btn-secondary" href="search.html">Buscar materiales</a>
+                <a class="btn-tertiary" href="signup.html">Crear cuenta gratis</a>
+            </div>
+        </section>
+
+        <section class="info-grid" aria-label="Resumen del proyecto">
+            <article class="info-card">
+                <h3>Preservar</h3>
+                <p>Conservar trabajos académicos de exalumnos y docentes para las futuras generaciones.</p>
+            </article>
+            <article class="info-card">
+                <h3>Compartir</h3>
+                <p>Permitir que la comunidad educativa aporte materiales de forma voluntaria.</p>
+            </article>
+            <article class="info-card">
+                <h3>Colaborar</h3>
+                <p>Crear un espacio intergeneracional de referencia e inspiración académica.</p>
+            </article>
+        </section>
+    </main>
+
+    <!-- ============ SHARED FOOTER ============ -->
+    <footer class="site-footer">
+        <p>Alexandria — Archivo Educativo · Proyecto académico · Funciones simuladas (demo only)</p>
+    </footer>
+
+    <!-- ============ SHARED NOTIFICATION HOST ============ -->
+    <!-- The JS will inject .toast elements here (queue behavior). -->
+    <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="javascript.js" defer></script>
+</body>
 </html>
