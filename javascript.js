@@ -307,25 +307,21 @@
             return s;
         }
 
-                function renderResults() {
+        function renderResults() {
             const q = queryEl.value.trim().toLowerCase();
             let list = SAMPLE_MATERIALS.slice();
 
-            // 1) Query filter: match if query is in the TITLE **or** in any TAG.
-            //    Empty query -> no filtering at this step.
+            // Filter by search query — title contains the query (case-insensitive)
             if (q) {
-                list = list.filter(item => {
-                    const titleMatch = item.title.toLowerCase().includes(q);
-                    const tagMatch = item.tags.some(t => t.toLowerCase().includes(q));
-                    return titleMatch || tagMatch;
-                });
+                list = list.filter(item =>
+                    item.title.toLowerCase().includes(q));
             }
 
-                 // 2) Checkbox tag filter — only when there is no text query
-      if (!q && selectedTags.size > 0) {
-        list = list.filter(item =>
-          [...selectedTags].every(t => item.tags.includes(t)));
-      }
+            // Filter by selected tags (AND semantics: item must have all selected)
+            if (selectedTags.size > 0) {
+                list = list.filter(item =>
+                    [...selectedTags].every(t => item.tags.includes(t)));
+            }
 
             // Sort
             if (currentSort() === 'views') {
