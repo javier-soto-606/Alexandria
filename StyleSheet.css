@@ -38,21 +38,12 @@ body {
    while an image is missing.
    ===================================================================== */
 body {
-  background-color: #d2b48c;           /* fallback: tertiary */
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100% 100%;          /* stretch, per your previous request */
-  background-attachment: fixed;        /* desktop: parallax-ish, fine here */
-  min-height: 100vh;                   /* desktop fallback */
-  min-height: 100dvh;                  /* modern: dynamic viewport height */
-}
-/* ---------- Mobile background fix ---------- */
-@media (max-width: 600px) {
-  body {
-    background-attachment: scroll;     /* 'fixed' is buggy on mobile */
-    background-size: cover;            /* fill the visible screen; no oversize */
-    min-height: 100dvh;
-  }
+    background-color: #d2b48c; /* fallback: tertiary */
+    background-repeat: no-repeat;
+    background-position: center center; /* center the stretched image */
+    background-size: 100% 100%; /* STRETCH — fills viewport, may distort */
+    background-attachment: fixed; /* stays put while content scrolls */
+    min-height: 100vh;
 }
 
 /* Each page sets its own image (fallback color inherited from body) */
@@ -756,10 +747,10 @@ a.file-link, .file-link {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 600px) {
-   body {
-    background-attachment: scroll; /* leave background-size: 100% 100% inherited from the base rule */
-    min-height: 100dvh;
-}
+    body {
+        background-attachment: scroll; /* leave background-size: 100% 100% inherited from the base rule */
+        min-height: 100dvh;
+    }
     .page-main {
         padding: 1rem 0.6rem 2rem;
     }
