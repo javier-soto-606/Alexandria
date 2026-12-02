@@ -321,11 +321,11 @@
                 });
             }
 
-            // 2) Checkbox tag filter (AND semantics, applied on top)
-            if (selectedTags.size > 0) {
-                list = list.filter(item =>
-                    [...selectedTags].every(t => item.tags.includes(t)));
-            }
+                 // 2) Checkbox tag filter — only when there is no text query
+      if (!q && selectedTags.size > 0) {
+        list = list.filter(item =>
+          [...selectedTags].every(t => item.tags.includes(t)));
+      }
 
             // Sort
             if (currentSort() === 'views') {
