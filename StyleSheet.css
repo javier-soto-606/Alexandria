@@ -756,6 +756,10 @@ a.file-link, .file-link {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 600px) {
+   body {
+    background-attachment: scroll; /* leave background-size: 100% 100% inherited from the base rule */
+    min-height: 100dvh;
+}
     .page-main {
         padding: 1rem 0.6rem 2rem;
     }
